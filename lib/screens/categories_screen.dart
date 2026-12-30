@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/category.dart';
 import '../services/meal_api_service.dart';
 import '../widgets/category_card.dart';
+import '../widgets/favorites_screen_button.dart';
 import '../widgets/random_recipe_button.dart';
 import '../widgets/search_field.dart';
 import 'meals_screen.dart';
@@ -41,7 +42,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = 'Не може да се вчитаат категориите.';
+        _error = 'Could not load categories.';
         _isLoading = false;
       });
     }
@@ -51,13 +52,13 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Категории'),
-        actions: const [RandomRecipeButton()],
+        title: const Text('Categories'),
+        actions: const [FavoritesScreenButton(), RandomRecipeButton()],
       ),
       body: Column(
         children: [
           SearchField(
-            hint: 'Пребарај категорија...',
+            hint: 'Search category...',
             onChanged: (value) => setState(() => _query = value),
           ),
           Expanded(child: _buildList()),
@@ -79,7 +80,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
             const SizedBox(height: 8),
             FilledButton(
               onPressed: _loadCategories,
-              child: const Text('Обиди се повторно'),
+              child: const Text('Try again'),
             ),
           ],
         ),
@@ -91,7 +92,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         .toList();
 
     if (filtered.isEmpty) {
-      return const Center(child: Text('Нема таква категорија.'));
+      return const Center(child: Text('No such category.'));
     }
 
     return ListView.builder(

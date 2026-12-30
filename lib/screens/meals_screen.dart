@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
 import '../services/meal_api_service.dart';
-import '../widgets/meal_card.dart';
+import '../widgets/favorites_screen_button.dart';
+import '../widgets/meal_grid.dart';
 import '../widgets/random_recipe_button.dart';
 import '../widgets/search_field.dart';
-import 'recipe_screen.dart';
 
 class MealsScreen extends StatefulWidget {
   final String category;
@@ -39,11 +39,11 @@ class _MealsScreenState extends State<MealsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.category),
-        actions: const [RandomRecipeButton()],
+        actions: const [FavoritesScreenButton(), RandomRecipeButton()],
       ),
       body: Column(
         children: [
-          SearchField(hint: 'Пребарај јадење...', onChanged: _search),
+          SearchField(hint: 'Search meal...', onChanged: _search),
           Expanded(
             child: FutureBuilder<List<Meal>>(
               future: _meals,
@@ -52,48 +52,18 @@ class _MealsScreenState extends State<MealsScreen> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (snapshot.hasError) {
-                  return const Center(
-                    child: Text('Не може да се вчитаат јадењата.'),
-                  );
+                  return const Center(child: Text('Could not load meals.'));
                 }
                 final meals = snapshot.data!;
                 if (meals.isEmpty) {
-                  return const Center(child: Text('Нема пронајдени јадења.'));
+                  return const Center(child: Text('No meals found.'));
                 }
-                return _buildGrid(meals);
+                return MealGrid(meals: meals);
               },
             ),
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildGrid(List<Meal> meals) {
-    return GridView.builder(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 0.8,
-      ),
-      itemCount: meals.length,
-      itemBuilder: (context, index) {
-        final meal = meals[index];
-        return MealCard(
-          meal: meal,
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => RecipeScreen(
-                  title: 'Рецепт',
-                  recipe: _api.getRecipeById(meal.id),
-                ),
-              ),
-            );
-          },
-        );
-      },
     );
   }
 }

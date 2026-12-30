@@ -15,9 +15,9 @@ class RecipeScreen extends StatelessWidget {
       mode: LaunchMode.externalApplication,
     );
     if (!opened && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Линкот не може да се отвори.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Could not open the link.')));
     }
   }
 
@@ -32,7 +32,7 @@ class RecipeScreen extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
-            return const Center(child: Text('Не може да се вчита рецептот.'));
+            return const Center(child: Text('Could not load the recipe.'));
           }
           return _buildRecipe(context, snapshot.data!);
         },
@@ -59,16 +59,17 @@ class RecipeScreen extends StatelessWidget {
                 Text(recipe.name, style: textTheme.headlineSmall),
                 const SizedBox(height: 4),
                 Text(
-                  [recipe.category, recipe.area]
-                      .where((s) => s.isNotEmpty)
-                      .join(' • '),
+                  [
+                    recipe.category,
+                    recipe.area,
+                  ].where((s) => s.isNotEmpty).join(' • '),
                 ),
                 if (recipe.youtubeUrl.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   FilledButton.icon(
                     onPressed: () => _openYoutube(context, recipe.youtubeUrl),
                     icon: const Icon(Icons.play_arrow),
-                    label: const Text('Гледај на YouTube'),
+                    label: const Text('Watch on YouTube'),
                   ),
                   Text(
                     recipe.youtubeUrl,
@@ -77,7 +78,7 @@ class RecipeScreen extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 20),
-                Text('Состојки', style: textTheme.titleLarge),
+                Text('Ingredients', style: textTheme.titleLarge),
                 const SizedBox(height: 8),
                 for (final ingredient in recipe.ingredients)
                   Padding(
@@ -85,7 +86,7 @@ class RecipeScreen extends StatelessWidget {
                     child: Text('• $ingredient'),
                   ),
                 const SizedBox(height: 20),
-                Text('Инструкции', style: textTheme.titleLarge),
+                Text('Instructions', style: textTheme.titleLarge),
                 const SizedBox(height: 8),
                 Text(recipe.instructions),
               ],

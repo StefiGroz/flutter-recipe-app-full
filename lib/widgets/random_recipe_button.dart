@@ -10,13 +10,13 @@ class RandomRecipeButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       icon: const Icon(Icons.shuffle),
-      tooltip: 'Рандом рецепт на денот',
+      tooltip: 'Random recipe of the day',
       onPressed: () {
         Navigator.push(
           context,
           MaterialPageRoute(
             builder: (_) => RecipeScreen(
-              title: 'Рандом рецепт на денот',
+              title: 'Random recipe of the day',
               recipe: MealApiService().getRandomRecipe(),
             ),
           ),

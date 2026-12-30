@@ -1,29 +1,25 @@
-# Рецепти – Лабораториска вежба 2 (МИС)
+# Recipes - Lab 3 (Mobile Information Systems)
 
-**Индекс:** 236010
+**Index:** 236010
 
-Мобилна апликација во Flutter за прегледување рецепти. Податоците се земаат од [TheMealDB API](https://www.themealdb.com/api.php).
+A Flutter app for browsing recipes from [TheMealDB API](https://www.themealdb.com/api.php).
 
-## Функционалности
+## Features
 
-- Листа на сите категории со слика и краток опис, со пребарување
-- Приказ на јадењата од избрана категорија во grid, со пребарување
-- Детален приказ на рецепт: слика, состојки, инструкции и YouTube линк (ако постои)
-- Рандом рецепт на денот преку копчето во горниот десен агол
+- Categories and meals with search
+- Recipe details with ingredients, instructions and a YouTube link
+- Favorite recipes, saved on the device
+- Random recipe of the day
+- Daily local notification at 10:00 and push notifications with Firebase Cloud Messaging
 
-## Структура на проектот
+## Project structure
 
-- `lib/models` - класи за категорија, јадење и рецепт
-- `lib/services` - повиците кон API
-- `lib/screens` - екрани
-- `lib/widgets` - заеднички компоненти
+- `lib/models` - data classes
+- `lib/services` - API, favorites and notifications
+- `lib/screens` - screens
+- `lib/widgets` - reusable widgets
 
-## Користени пакети
-
-- `http` - за повици кон API
-- `url_launcher` - за отворање на YouTube линкот
-
-## Стартување
+## Running
 
 ```bash
 flutter pub get
@@ -32,14 +28,6 @@ flutter run
 
 ## Screenshots
 
-| Категории | Пребарување категории | Јадења по категорија |
-|---|---|---|
-| <img src="screenshots/01_kategorii.png" width="250"> | <img src="screenshots/02_prebaruvanje_kategorii.png" width="250"> | <img src="screenshots/03_jadenja.png" width="250"> |
-
-| Пребарување јадења | Рецепт | Состојки и инструкции |
-|---|---|---|
-| <img src="screenshots/04_prebaruvanje_jadenja.png" width="250"> | <img src="screenshots/05_recept.png" width="250"> | <img src="screenshots/06_recept_instrukcii.png" width="250"> |
-
-| Рандом рецепт на денот |
-|---|
-| <img src="screenshots/07_random_recept.png" width="250"> |
+| Meals | Favorites | Random recipe | Notification |
+|---|---|---|---|
+| <img src="screenshots/01_meals.png" width="200"> | <img src="screenshots/02_favorites.png" width="200"> | <img src="screenshots/03_random_recipe.png" width="200"> | <img src="screenshots/04_notification.png" width="200"> |

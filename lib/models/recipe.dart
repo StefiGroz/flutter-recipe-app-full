@@ -23,9 +23,7 @@ class Recipe {
       final ingredient = (json['strIngredient$i'] ?? '').toString().trim();
       final measure = (json['strMeasure$i'] ?? '').toString().trim();
       if (ingredient.isEmpty) continue;
-      ingredients.add(
-        measure.isEmpty ? ingredient : '$ingredient - $measure',
-      );
+      ingredients.add(measure.isEmpty ? ingredient : '$ingredient - $measure');
     }
 
     return Recipe(

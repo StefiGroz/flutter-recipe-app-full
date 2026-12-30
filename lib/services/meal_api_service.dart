@@ -12,7 +12,7 @@ class MealApiService {
   Future<Map<String, dynamic>> _get(String path) async {
     final response = await http.get(Uri.parse('$_baseUrl/$path'));
     if (response.statusCode != 200) {
-      throw Exception('Грешка од серверот: ${response.statusCode}');
+      throw Exception('Server error: ${response.statusCode}');
     }
     return jsonDecode(response.body) as Map<String, dynamic>;
   }
@@ -24,7 +24,9 @@ class MealApiService {
   }
 
   Future<List<Meal>> getMealsByCategory(String category) async {
-    final data = await _get('filter.php?c=${Uri.encodeQueryComponent(category)}');
+    final data = await _get(
+      'filter.php?c=${Uri.encodeQueryComponent(category)}',
+    );
     final List list = data['meals'] ?? [];
     return list.map((json) => Meal.fromJson(json)).toList();
   }
